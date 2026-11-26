@@ -1,0 +1,1178 @@
+{
+ "tipo": "criterios-cartilha",
+ "atualizado_em": "2026-11-23 14:43",
+ "fonte": "Cartilha de Bolso de Inspeção de Pontes (IPR, 07/08/2025)",
+ "ec_por_extensao": {
+  "≤20%": [
+   3,
+   4
+  ],
+  ">20% e ≤40%": [
+   2,
+   3
+  ],
+  ">40% e ≤60%": [
+   2
+  ],
+  ">60% e ≤80%": [
+   2
+  ],
+  ">80%": [
+   1
+  ]
+ },
+ "danos": [
+  {
+   "id": "ancoragem_defensa",
+   "nome": "Ancoragem inadequada da defensa metálica",
+   "un": "un",
+   "pag": 17,
+   "termo": "an?coragem|defensa.*(sem|nao) ancorad",
+   "tipos": null,
+   "ec": {
+    "1": "Qualquer situação em que a transição entre defensa metálica e barreira New Jersey esteja divergente do modelo do Manual de Projeto de Obras de Arte Especiais do DNER.",
+    "2": null,
+    "3": null,
+    "4": null
+   }
+  },
+  {
+   "id": "defensa_inexistente",
+   "nome": "Defensa metálica inexistente",
+   "un": "un",
+   "pag": 17,
+   "termo": "(ausen|falta|inexist)\\w* (de |das? )?defens|defens\\w*( metalica)? (ausen|inexist)",
+   "tipos": null,
+   "ec": {
+    "1": "Barreira da ponte terminando no acesso sem defensa: transição divergente do modelo do DNER.",
+    "2": null,
+    "3": null,
+    "4": null
+   },
+   "obs": "Leitura da equipe: a falta de defensa é o caso extremo da transição divergente do modelo (p. 17). Só onde há barreira na ponte terminando no acesso."
+  },
+  {
+   "id": "defensa_danificada",
+   "nome": "Defensa metálica danificada",
+   "un": "m",
+   "pag": 47,
+   "criterio": "equipe",
+   "termo": "defens\\w*.*(danific|amass|desloc|rompid|solt|caid|torc|tort|deform)|(danific|amass)\\w*.*defens",
+   "tipos": null,
+   "ec": {
+    "1": "Lâmina rompida, solta ou caída: um trecho fica sem contenção.",
+    "2": "Lâmina ou poste deformado ou deslocado, mas ainda contém o veículo.",
+    "3": "Amassados leves, parafusos ou espaçadores faltando, pontuais.",
+    "4": null
+   },
+   "obs": "Critério da equipe, por analogia à p. 47 (guarda-rodas ou barreira destruído), com \"borda livre da laje\" trocada por \"trecho sem contenção\". Corrosão da lâmina ou do poste: Corrosão (elemento de aço), p. 28."
+  },
+  {
+   "id": "aparelho_distorcao",
+   "nome": "Aparelho de apoio com distorção exagerada",
+   "un": "un",
+   "pag": 18,
+   "termo": "distor|deforma",
+   "tipos": [
+    "aparelho"
+   ],
+   "ec": {
+    "1": "Causando significativos danos à estrutura, como cunhas de ruptura ou recalques.",
+    "2": "Perda significativa de contato ou gerando danos à estrutura.",
+    "3": "Alguma perda de contato sem causar danos à estrutura.",
+    "4": "Dentro da capacidade, mantendo o contato das superfícies com a estrutura."
+   }
+  },
+  {
+   "id": "aparelho_danificado",
+   "nome": "Aparelho de apoio danificado",
+   "un": "un",
+   "pag": 19,
+   "termo": "danific|rasg|fissur|rompid|esmag|desgast|corros|ausen",
+   "tipos": [
+    "aparelho"
+   ],
+   "ec": {
+    "1": "Com comprometimento causando danos na estrutura.",
+    "2": "Com algum comprometimento, mas sem causar danos à estrutura.",
+    "3": "Sem comprometimento do funcionamento e em mais de 10% da superfície.",
+    "4": "Sem comprometimento do funcionamento e em até 10% da superfície."
+   }
+  },
+  {
+   "id": "aparelho_deslocado",
+   "nome": "Aparelho de apoio deslocado da posição",
+   "un": "un",
+   "pag": 20,
+   "termo": "desloc|fora de posi",
+   "tipos": [
+    "aparelho"
+   ],
+   "ec": {
+    "1": "Acima de 5,0 cm.",
+    "2": "Até 5,0 cm.",
+    "3": "Até 1,0 cm.",
+    "4": "Até 0,5 cm."
+   }
+  },
+  {
+   "id": "aparelho_obstruido",
+   "nome": "Material estranho junto ao aparelho de apoio",
+   "un": "un",
+   "pag": 19,
+   "criterio": "equipe",
+   "termo": "obstru|encobert|isopor|espuma|madeira|escoramento|forma|material estranho",
+   "tipos": [
+    "aparelho"
+   ],
+   "ec": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": "Aparelho encoberto por isopor, espuma expansiva ou madeira de forma ou do escoramento, sem impedir o movimento."
+   },
+   "obs": "Critério da equipe, por analogia à p. 19 (\"sem comprometimento do funcionamento\"): nota 4 do Anexo C (apenas manutenção). Recomendação: remover o material. Dano no aparelho que aparecer depois (fissura, esmagamento) entra em Aparelho de apoio danificado."
+  },
+  {
+   "id": "armadura_sem_cobrimento",
+   "nome": "Armadura sem cobrimento",
+   "un": "m²",
+   "pag": 21,
+   "termo": "(sem|falta de|falha (localizada )?de|perda de|insuficiente|recobrimento insuf)\\s*(re)?cobrimento|(re)?cobrimento insuficiente",
+   "tipos": null,
+   "ec": {
+    "1": "Armaduras transversais ou malhas de aço sem cobrimento e/ou oxidadas a partir de 1 m².",
+    "2": "Armaduras transversais ou malhas de aço sem cobrimento com até 1 m².",
+    "3": "Armaduras transversais ou malhas de aço sem cobrimento com até 0,5 m².",
+    "4": "Armaduras transversais ou malhas de aço sem cobrimento com até 0,1 m²."
+   },
+   "obs": "Estribo ou malha à vista com o concreto em volta inteiro (o concreto não cobriu). Concreto que soltou: p. 32; concreto desagregado: p. 26; barra principal: p. 38."
+  },
+  {
+   "id": "berco_junta",
+   "nome": "Berço para junta danificado",
+   "un": "m",
+   "pag": 22,
+   "termo": "berco|labio",
+   "tipos": null,
+   "ec": {
+    "1": "Mais de 80% da largura do berço danificada.",
+    "2": "De 30% a 80% da largura do berço danificada.",
+    "3": "Até 30% da largura do berço danificada.",
+    "4": "Até 10% da largura do berço danificada."
+   }
+  },
+  {
+   "id": "buraco_acesso",
+   "nome": "Buraco na pista (acesso)",
+   "un": "m²",
+   "pag": 23,
+   "termo": "buraco|panela",
+   "tipos": [
+    "acesso"
+   ],
+   "desc": "^aterro",
+   "ec": {
+    "1": "Em região superior a 10 m².",
+    "2": "Em região de até 5 m².",
+    "3": "Em região de até 1 m².",
+    "4": "Em região de até 0,25 m²."
+   }
+  },
+  {
+   "id": "buzinote",
+   "nome": "Buzinote danificado ou ineficiente",
+   "un": "un",
+   "pag": 24,
+   "termo": "buzinote|dreno|tubo curto",
+   "tipos": null,
+   "ou_tipos": [
+    "drenagem"
+   ],
+   "ec": {
+    "1": "Dano ou ineficiência causando outros danos, que não mancha de umidade, como desplacamento, em elementos afastados.",
+    "2": "Dano ou ineficiência causando manchas de umidade em elementos afastados ou outros danos como desplacamento no entorno.",
+    "3": "Dano ou ineficiência causando alguma mancha de umidade apenas no entorno.",
+    "4": "Intacto ou com pequenos danos sem comprometer a eficiência."
+   }
+  },
+  {
+   "id": "calcada",
+   "nome": "Calçada destruída",
+   "un": "m²",
+   "pag": 25,
+   "termo": "^(?=.*(calcad|passeio)|(?!.*(guarda.?corpo|guarda.?roda|barreira|new jersey))).*(destru|danific|quebr|romp|buraco|desplac)",
+   "tipos": [
+    "protecao"
+   ],
+   "desc": "calcada|passeio",
+   "ec": {
+    "1": "Dano, obstáculo ou deformação excessiva em região superior a 5 m².",
+    "2": "Dano, obstáculo ou deformação excessiva em região de até 5 m².",
+    "3": "Dano em região de até 1 m².",
+    "4": "Dano em região de até 0,25 m²."
+   }
+  },
+  {
+   "id": "desagregado_armadura_oxidada",
+   "nome": "Concreto desagregado com armadura exposta e oxidada",
+   "un": "m²",
+   "pag": 26,
+   "termo": "(desagreg|perda de secao|broca).*(armadura|ferragem).*(oxid|corros)|corros[a-z]* d[ae] armadura",
+   "tipos": null,
+   "ec": {
+    "1": "Seções transversais resistentes totais, aço ou concreto, com perda superior a 45%.",
+    "2": "Seções transversais resistentes totais, aço ou concreto, com perda inferior a 45%.",
+    "3": "Seções transversais resistentes totais, aço ou concreto, com perda inferior a 30%.",
+    "4": "Seções transversais resistentes totais, aço ou concreto, com perda inferior a 5%."
+   }
+  },
+  {
+   "id": "desagregado_sem_armadura",
+   "nome": "Concreto desagregado sem armadura exposta",
+   "un": "m²",
+   "pag": 27,
+   "termo": "desagreg.*sem (armadura|ferragem)",
+   "tipos": null,
+   "ec": {
+    "1": null,
+    "2": null,
+    "3": "Redução de até 10% da seção transversal do elemento.",
+    "4": "Redução de até 2% da seção transversal do elemento."
+   }
+  },
+  {
+   "id": "corrosao_aco",
+   "nome": "Corrosão (elemento de aço)",
+   "un": "m²",
+   "pag": 28,
+   "termo": "corros|oxid|ferrug",
+   "tipos": [
+    "metalico",
+    "protecao"
+   ],
+   "desc": "metalic|\\baco\\b|defensa",
+   "ec": {
+    "1": "Comprometimento acima de 20% da área de superfície do elemento.",
+    "2": "Perda de seção do elemento em pontos localizados, sem comprometer a segurança estrutural do elemento.",
+    "3": "Deterioração da superfície protetiva e início da corrosão na superfície do elemento.",
+    "4": "Sem ocorrência ou insignificante."
+   }
+  },
+  {
+   "id": "corrosao_avancada",
+   "nome": "Corrosão avançada e ligações rompidas",
+   "un": "m²",
+   "pag": 29,
+   "termo": "corros[a-z]* avancad|liga[a-z]* rompid|parafusos? (rompid|solt)",
+   "tipos": [
+    "metalico",
+    "protecao"
+   ],
+   "desc": "metalic|\\baco\\b|defensa",
+   "ec": {
+    "1": "Comprometimento maior que 20% da seção transversal resistente total ou da ligação.",
+    "2": "Comprometimento menor que 20% da seção transversal resistente total ou da ligação.",
+    "3": null,
+    "4": null
+   }
+  },
+  {
+   "id": "desagregacao",
+   "nome": "Desagregação",
+   "un": "m²",
+   "pag": 30,
+   "termo": "desagreg|desplac(?!.*(armadura|ferragem))|perda (parcial )?de secao(?! d[ae] (armadura|ferragem))",
+   "tipos": null,
+   "nao_desc": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+   "ec": {
+    "1": "Seção transversal resistente total com perda superior a 45%.",
+    "2": "Seção transversal resistente total com perda inferior a 45%.",
+    "3": "Seção transversal resistente total com perda inferior a 30%.",
+    "4": "Seção transversal resistente total com perda inferior a 5%."
+   }
+  },
+  {
+   "id": "desnivel_acesso",
+   "nome": "Desnível na pista (acesso)",
+   "un": "m²",
+   "pag": 31,
+   "termo": "desnivel|degrau",
+   "tipos": [
+    "acesso"
+   ],
+   "desc": "^aterro",
+   "ec": {
+    "1": "Acima de 10 cm.",
+    "2": "Até 10 cm.",
+    "3": "Até 5 cm.",
+    "4": "Até 2 cm."
+   }
+  },
+  {
+   "id": "desplacamento_armadura",
+   "nome": "Desplacamento de concreto com armadura exposta",
+   "un": "m²",
+   "pag": 32,
+   "termo": "^(?!.*(oxid|corros)).*desplac.*(armadura|ferragem)",
+   "tipos": null,
+   "ec": {
+    "1": "Em região superior a 1,00 m².",
+    "2": "Em região de até 1,00 m².",
+    "3": "Em região de até 0,25 m².",
+    "4": null
+   }
+  },
+  {
+   "id": "desplacamento_armadura_oxidada",
+   "nome": "Desplacamento de concreto com armadura exposta e oxidada",
+   "un": "m²",
+   "pag": 32,
+   "criterio": "equipe",
+   "termo": "desplac.*(armadura|ferragem).*(oxid|corros)",
+   "tipos": null,
+   "ec": {
+    "1": "Em região superior a 1,00 m², ou perda de seção resistente total superior a 45%.",
+    "2": "Em região de até 1,00 m², com perda de seção resistente total inferior a 45%.",
+    "3": "Em região de até 0,25 m², com perda de seção resistente total inferior a 30%.",
+    "4": null
+   },
+   "obs": "Critério da equipe: junta a área do desplacamento (p. 32) e a perda de seção da armadura oxidada (p. 26); vale o pior dos dois. Sem oxidação, é a p. 32."
+  },
+  {
+   "id": "aco_rompido",
+   "nome": "Elemento de aço rompido",
+   "un": "un",
+   "pag": 33,
+   "termo": "^(?!.*(liga[a-z]*|parafusos?) rompid).*romp",
+   "tipos": [
+    "metalico"
+   ],
+   "ec": {
+    "1": "Qualquer extensão desse dano, seja em diagonais, banzos, dispositivos de ancoragem, conexões ou outros elementos componentes.",
+    "2": null,
+    "3": null,
+    "4": null
+   }
+  },
+  {
+   "id": "erosao_talude",
+   "nome": "Erosão do talude de aterro",
+   "un": "m³",
+   "pag": 34,
+   "termo": "eros",
+   "tipos": [
+    "acesso"
+   ],
+   "desc": "^aterro",
+   "ec": {
+    "1": "Mais de 50% da área de superfície do talude ou veios maiores que 20 cm de profundidade.",
+    "2": "Até 50% da área de superfície do talude e veios com até 20 cm de profundidade.",
+    "3": "Até 25% da área de superfície do talude e veios com até 10 cm de profundidade.",
+    "4": "Até 10% da área de superfície do talude e veios com até 5 cm de profundidade."
+   }
+  },
+  {
+   "id": "gabiao",
+   "nome": "Gabião danificado",
+   "un": "m²",
+   "pag": null,
+   "criterio": "equipe",
+   "termo": "gabiao|gaiola|tela|arame|pedras? (solt|caid|desloc)|abaula|embarrig|tombad|inclinad|solapa",
+   "tipos": null,
+   "desc": "gabiao",
+   "ec": {
+    "1": "Muro inclinado, tombado ou com a base solapada, ou gaiolas abertas com perda de pedras em mais de 1/4 do comprimento: perde a contenção.",
+    "2": "Gaiolas rompidas com perda de pedras em pontos, ou deformação (abaulamento) visível, sem perder a contenção.",
+    "3": "Tela corroída ou com arames rompidos em pontos, sem perda de pedras.",
+    "4": "Corrosão superficial da tela, sem arame rompido nem deformação."
+   },
+   "obs": "Critério da equipe (a Cartilha não traz gabião; usuário, 04/11/2026). Erosão do aterro atrás do muro: Erosão do talude de aterro, no aterro de acesso."
+  },
+  {
+   "id": "estaca_secao_reduzida",
+   "nome": "Estaca com seção reduzida",
+   "un": "m",
+   "pag": 35,
+   "termo": "(estaca|tubul).*(secao reduzida|perda de secao)",
+   "tipos": null,
+   "ec": {
+    "1": "Redução na seção transversal maior ou igual a 20%.",
+    "2": "Redução na seção transversal não superior a 20%.",
+    "3": "Redução na seção transversal não superior a 5%.",
+    "4": "Redução na seção transversal não superior a 1%."
+   }
+  },
+  {
+   "id": "estaca_desconfinada",
+   "nome": "Estaca desconfinada",
+   "un": "m",
+   "pag": 36,
+   "termo": "desconfin|solapa|fundacao exposta|exposicao de (estaca|tubul)",
+   "tipos": [
+    "acesso",
+    "concreto_meso",
+    "metalico"
+   ],
+   "ec": {
+    "1": "Mais de 3 metros em trechos que deveriam estar no terreno.",
+    "2": "De 2 a 3 metros em trechos que deveriam estar no terreno.",
+    "3": "De 1 a 2 metros em trechos que deveriam estar no terreno.",
+    "4": "Trechos de até 1 metro que deveriam estar enterrados, ou estaca aérea prevista em projeto."
+   },
+   "obs": "Estaca esbelta (p. 37): Severo acima de 1,5 m, Ruim 1,0 a 1,5 m, Razoável 0,5 a 1,0 m, Bom até 0,5 m."
+  },
+  {
+   "id": "ferragem_exposta",
+   "nome": "Ferragem principal exposta em pontos localizados",
+   "un": "m",
+   "pag": 38,
+   "termo": "(armadura|ferragem|barra)s? (principa|longitudina)[a-z]* (exposta|a mostra)|(armadura|ferragem)s? sobressalente|expos[a-z]* d[ae] (armadura|ferragem|barra)s? (principa|longitudina)",
+   "tipos": null,
+   "obs": "Ferragem principal: as barras longitudinais, que levam a carga (embaixo e em cima na viga, no sentido do vão na laje, verticais no pilar), em geral as mais grossas. Estribo e malha: p. 21. \"Armadura exposta\" sem dizer o caso tem aviso (usuário, 03/11/2026).",
+   "ec": {
+    "1": "Com perda de seção até 10% ou com 8 ou mais pontos de armadura exposta por m².",
+    "2": "Com perda de seção insignificante ou com 3 ou mais pontos de armadura exposta por m².",
+    "3": "Sem perda de seção ou até 2 pontos de armadura exposta por m².",
+    "4": "Sem perda de seção ou em pequenas áreas localizadas em elementos que não tenham função estrutural."
+   }
+  },
+  {
+   "id": "ferragem_muito_oxidada",
+   "nome": "Ferragem principal muito oxidada em pontos localizados",
+   "un": "m",
+   "pag": 39,
+   "termo": "muito oxidad|corros[a-z]* avancad|perda de secao d[ae] (armadura|ferragem)|corros[a-z]* d[ae] armadura",
+   "tipos": null,
+   "ec": {
+    "1": "Perda de seção transversal resistente total superior a 45%.",
+    "2": "Perda de seção transversal resistente total inferior a 45%.",
+    "3": "Perda de seção transversal resistente total inferior a 20%.",
+    "4": null
+   }
+  },
+  {
+   "id": "fissura_protendido",
+   "nome": "Fissura profunda aberta (w > 0,2 mm) em concreto protendido",
+   "un": "m",
+   "pag": 40,
+   "termo": "(fissur|trinc).*proten|proten.*(fissur|trinc)",
+   "tipos": [
+    "concreto_meso",
+    "concreto_super"
+   ],
+   "ec": {
+    "1": "Qualquer fissura em elemento de concreto protendido com essa abertura.",
+    "2": null,
+    "3": null,
+    "4": null
+   }
+  },
+  {
+   "id": "fissura_aberta",
+   "nome": "Fissura profunda aberta (w > 0,3 mm) em concreto armado",
+   "un": "m",
+   "pag": 41,
+   "termo": "(fissur|trinc)[a-z]* (profunda )?abert|(fissur|trinc)[a-z]*.*> ?\\d",
+   "tipos": [
+    "acesso",
+    "concreto_meso",
+    "concreto_super",
+    "protecao"
+   ],
+   "nao_desc": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+   "so_complementar": [
+    3
+   ],
+   "ec": {
+    "1": "A partir de 2 fissuras no elemento de concreto armado, exceto os complementares.",
+    "2": "Qualquer fissura com esta abertura em elemento de concreto armado, exceto os complementares.",
+    "3": "Qualquer fissura com esta abertura em elemento de concreto armado com função complementar.",
+    "4": null
+   }
+  },
+  {
+   "id": "fissura_profunda_fina",
+   "nome": "Fissura profunda fina (concreto armado)",
+   "un": "m",
+   "pag": 42,
+   "termo": "(fissur|trinc)[a-z]* profunda fina",
+   "tipos": [
+    "acesso",
+    "concreto_meso",
+    "concreto_super",
+    "protecao"
+   ],
+   "nao_desc": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+   "ec": {
+    "1": null,
+    "2": null,
+    "3": "Pouco espaçadas: e < L/4 (e = espaçamento; L = maior dimensão do tramo do elemento).",
+    "4": "Muito espaçadas: e ≥ L/4."
+   },
+   "obs": "Em concreto protendido: Severo se pouco espaçadas (e < L/4); Ruim se muito espaçadas (e ≥ L/4)."
+  },
+  {
+   "id": "fissura_superficial",
+   "nome": "Fissura superficial",
+   "un": "m",
+   "pag": 43,
+   "termo": "^(?!.*sem (fissur|trinc)).*(fissur|trinc)",
+   "tipos": null,
+   "nao_desc": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+   "ec": {
+    "1": "Altíssima densidade: 6 ou mais a cada metro.",
+    "2": "Alta densidade: até 5 a cada metro.",
+    "3": "Média densidade: até 3 a cada metro.",
+    "4": "Baixa densidade: até 1 a cada metro."
+   }
+  },
+  {
+   "id": "flambagem",
+   "nome": "Flambagem",
+   "un": "m",
+   "pag": 44,
+   "termo": "flamb",
+   "tipos": null,
+   "ec": {
+    "1": "Qualquer extensão desse dano, seja em pilares, vigas, diagonais ou banzos.",
+    "2": null,
+    "3": null,
+    "4": null
+   }
+  },
+  {
+   "id": "fragmentacao_fogo",
+   "nome": "Fragmentação por fogo",
+   "un": "m²",
+   "pag": 45,
+   "termo": "fragment",
+   "tipos": null,
+   "ec": {
+    "1": "Redução na seção transversal resistente total superior a 20%.",
+    "2": "Fragmentações isoladas com redução na seção transversal resistente total inferior a 20%.",
+    "3": "Fragmentações isoladas com redução na seção transversal resistente total inferior a 10%.",
+    "4": "Fragmentações isoladas com redução na seção transversal resistente total inferior a 2%."
+   }
+  },
+  {
+   "id": "guarda_corpo",
+   "nome": "Guarda-corpo destruído",
+   "un": "m",
+   "pag": 46,
+   "termo": "^(?=.*guarda.?corpo|(?!.*(calcad|passeio))).*(destru|romp|colaps|ausen|inexist|faltando|perda parcial|ausencia|danific)",
+   "tipos": [
+    "protecao"
+   ],
+   "desc": "guarda.?corpo",
+   "nao_desc": "rodeiro|barreira",
+   "ec": {
+    "1": "Acima de 1/4 do comprimento do elemento destruído, com borda livre da laje.",
+    "2": "Pelo menos uma peça do elemento totalmente destruída, com borda livre da laje.",
+    "3": "Partes do elemento destruídas sem deixar a borda livre da laje.",
+    "4": null
+   }
+  },
+  {
+   "id": "guarda_rodas",
+   "nome": "Guarda-rodas ou barreira destruído",
+   "un": "m",
+   "pag": 47,
+   "termo": "^(?=.*(guarda.?roda|barreira|new jersey)|(?!.*(calcad|passeio))).*(destru|romp|colaps|ausen|inexist|faltando|perda parcial|ausencia|danific)",
+   "tipos": [
+    "protecao"
+   ],
+   "desc": "guarda.?roda|barreira|new jersey",
+   "nao_desc": "rodeiro",
+   "ec": {
+    "1": "Acima de 1/4 do comprimento do elemento destruído, com borda livre da laje.",
+    "2": "Pelo menos uma peça do elemento totalmente destruída, sem deixar a borda livre da laje.",
+    "3": "Partes do elemento destruídas sem deixar a borda livre da laje.",
+    "4": null
+   }
+  },
+  {
+   "id": "infiltracao",
+   "nome": "Infiltração no concreto",
+   "un": "m²",
+   "pag": 48,
+   "termo": "infiltra|percola",
+   "tipos": [
+    "acesso",
+    "concreto_meso",
+    "concreto_super",
+    "protecao"
+   ],
+   "nao_desc": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+   "por_extensao": true,
+   "ec": {
+    "1": "Mais de 80% da área de superfície do elemento.",
+    "2": "De 30% a 80% da área de superfície do elemento.",
+    "3": "Até 30% da área de superfície do elemento.",
+    "4": "Até 10% da área de superfície do elemento."
+   }
+  },
+  {
+   "id": "junta",
+   "nome": "Junta danificada ou inexistente ou expelida",
+   "un": "m",
+   "pag": 49,
+   "termo": "inexist|ausen|expel|^(?!.*(berco|labio)).*(danific|rompid|rasgad|soltu|solta|descolad|desprendid)",
+   "tipos": [
+    "junta"
+   ],
+   "ec": {
+    "1": "Qualquer extensão desse dano.",
+    "2": null,
+    "3": null,
+    "4": null
+   },
+   "obs": "Vedação rasgada, solta, descolada ou ausente entra aqui, como a junta inexistente ou expelida. Infiltração e acúmulo de detritos não são dano da junta: a infiltração vai no elemento abaixo dela (cortina, encontro), como Infiltração no concreto (p. 48); o detrito vai em causa provável, com a recomendação de limpeza (usuário, 03/11/2026). Lábio ou berço: p. 22."
+  },
+  {
+   "id": "junta_encoberta",
+   "nome": "Junta encoberta pelo pavimento",
+   "un": "m",
+   "pag": 49,
+   "criterio": "equipe",
+   "termo": "encobert|recobert|recape",
+   "tipos": [
+    "junta"
+   ],
+   "ec": {
+    "1": null,
+    "2": "Junta encoberta pelo pavimento, com ou sem trincas no pavimento sobre ela.",
+    "3": null,
+    "4": null
+   },
+   "obs": "Critério da equipe (usuário, 23/11/2026): junta encoberta pelo pavimento é EC 2, com ou sem trincas sobre ela, porque a junta não trabalha como projetada. A Cartilha mostra uma junta encoberta e cheia de trincas como exemplo de Severo (p. 49)."
+  },
+  {
+   "id": "lixiviacao",
+   "nome": "Lixiviação e mancha de carbonatação",
+   "un": "m²",
+   "pag": 50,
+   "termo": "lixivia|carbonata|eflorescen|manchas? branca",
+   "tipos": null,
+   "por_extensao": true,
+   "ec": {
+    "1": "Mais de 80% da área de superfície do elemento com depósito salino e manchas brancas.",
+    "2": "Acúmulo ou depósito salino de 30% a 80% da área de superfície do elemento.",
+    "3": "Manchas brancas em área inferior a 30% da área de superfície do elemento, sem depósito salino.",
+    "4": "Sem manchas brancas ou cobertura de até 10% da área de superfície do elemento, sem depósito salino."
+   }
+  },
+  {
+   "id": "madeira",
+   "nome": "Madeira deteriorada",
+   "un": "m²",
+   "pag": 51,
+   "termo": "apodrec|deterior|cupin|inseto|fung|podre|danific|quebrad|rachad|trinca|desgast",
+   "tipos": null,
+   "desc": "madeira|rodeiro",
+   "por_extensao": true,
+   "ec": {
+    "1": "Mais de 80% da área de superfície do elemento, ou algum componente rompido.",
+    "2": "De 30% a 80% da área de superfície do elemento.",
+    "3": "Até 30% da área de superfície do elemento.",
+    "4": "Até 10% da área de superfície do elemento."
+   }
+  },
+  {
+   "id": "mancha_biologica",
+   "nome": "Mancha devido a ação biológica",
+   "un": "m²",
+   "pag": 52,
+   "termo": "biolog|fung|bolor|limo|musgo|liquen",
+   "tipos": [
+    "acesso",
+    "concreto_meso",
+    "concreto_super",
+    "protecao"
+   ],
+   "por_extensao": true,
+   "ec": {
+    "1": "Mais de 80% da área de superfície do elemento.",
+    "2": "De 30% a 80% da área de superfície do elemento.",
+    "3": "Até 30% da área de superfície do elemento.",
+    "4": "Até 10% da área de superfície do elemento."
+   }
+  },
+  {
+   "id": "manchas_fogo",
+   "nome": "Manchas de fogo",
+   "un": "m²",
+   "pag": 53,
+   "termo": "(manc|marc)[a-z]* de fogo|queimad",
+   "tipos": null,
+   "por_extensao": true,
+   "ec": {
+    "1": "Mais de 80% da área de superfície do elemento.",
+    "2": "De 30% a 80% da área de superfície do elemento.",
+    "3": "Até 30% da área de superfície do elemento.",
+    "4": "Até 10% da área de superfície do elemento."
+   }
+  },
+  {
+   "id": "manchas_umidade",
+   "nome": "Manchas de umidade",
+   "un": "m²",
+   "pag": 54,
+   "termo": "^(?!.*pingadeira).*(umidade|mancha d.?agua|manchas? marro|escorriment)",
+   "tipos": [
+    "acesso",
+    "concreto_meso",
+    "concreto_super",
+    "protecao"
+   ],
+   "por_extensao": true,
+   "ec": {
+    "1": "Mais de 80% da área de superfície do elemento.",
+    "2": "De 30% a 80% da área de superfície do elemento.",
+    "3": "Até 30% da área de superfície do elemento.",
+    "4": "Até 10% da área de superfície do elemento."
+   }
+  },
+  {
+   "id": "nicho",
+   "nome": "Nicho de concretagem",
+   "un": "m²",
+   "pag": 55,
+   "termo": "nicho|ninho|bicheira|caixa de abelha|casa de abelha|broca|falha (na|de) concretagem|segrega",
+   "tipos": null,
+   "ec": {
+    "1": "Região tracionada: maior que 20% de H × L (região comprimida: maior que 10%).",
+    "2": "Região tracionada: menor que 20% de H × L (região comprimida: menor que 10%).",
+    "3": "Região tracionada: menor que 10% de H × L (região comprimida: menor que 5%).",
+    "4": "Região tracionada: menor que 2% de H × L (região comprimida: menor que 1%)."
+   },
+   "obs": "H × L = área da seção transversal do elemento (p. 55 e 56)."
+  },
+  {
+   "id": "pavimento",
+   "nome": "Pavimento danificado (asfáltico ou de concreto)",
+   "un": "m²",
+   "pag": 57,
+   "termo": "panela|buraco|trinca|fissur|desgast|remend|afund|desplac|deterior|danific",
+   "tipos": [
+    "pavimento"
+   ],
+   "ec": {
+    "1": "Defeitos graves, como buracos mais profundos que a camada de revestimento, e/ou 70% ou mais da área de pista danificada.",
+    "2": "Defeitos graves, como buracos mais profundos que a camada de revestimento, e/ou até 70% da área de pista danificada.",
+    "3": "Defeitos leves e irregularidades em até 50% da área de pista.",
+    "4": "Sem ocorrências ou defeitos leves em até 20% da área de pista."
+   }
+  },
+  {
+   "id": "pendulo",
+   "nome": "Pêndulo com desaprumo exagerado",
+   "un": "un",
+   "pag": 59,
+   "termo": "pendulo",
+   "tipos": null,
+   "ec": {
+    "1": "Sem projeto: deslocamento entre a base e o topo maior que 6 cm.",
+    "2": "Sem projeto: deslocamento entre a base e o topo entre 3 e 6 cm.",
+    "3": "Sem projeto: deslocamento entre a base e o topo entre 1 e 3 cm.",
+    "4": "Sem projeto: normal até 1 cm de deslocamento entre a base e o topo."
+   },
+   "obs": "A Cartilha repete \"entre 1 e 3 cm\" em Ruim e Razoável; Ruim lido como 3 a 6 cm."
+  },
+  {
+   "id": "pilar_desaprumo",
+   "nome": "Pilar com desaprumo",
+   "un": "un",
+   "pag": 59,
+   "criterio": "equipe",
+   "termo": "desaprum|fora de prumo|fora do prumo|inclinad",
+   "tipos": [
+    "concreto_meso",
+    "madeira",
+    "metalico"
+   ],
+   "ec": {
+    "1": "Deslocamento entre a base e o topo maior que 6 cm.",
+    "2": "Deslocamento entre a base e o topo entre 3 e 6 cm.",
+    "3": "Deslocamento entre a base e o topo entre 1 e 3 cm.",
+    "4": "Deslocamento entre a base e o topo até 1 cm."
+   },
+   "obs": "Critério da equipe, por analogia ao pêndulo com desaprumo exagerado (p. 59), medindo o deslocamento entre a base e o topo do pilar."
+  },
+  {
+   "id": "excentricidade",
+   "nome": "Excentricidade de construção (pilar fora do centro do bloco ou do tubulão)",
+   "un": "un",
+   "pag": null,
+   "criterio": "equipe",
+   "termo": "excentric|fora (do|de) (eixo|centro)",
+   "tipos": [
+    "concreto_meso"
+   ],
+   "ec": {
+    "1": null,
+    "2": null,
+    "3": "Pilar fora do centro do bloco ou do tubulão, sem fissura nem outro sinal de esforço.",
+    "4": null
+   },
+   "obs": "Critério da equipe: defeito de construção, a carga desce fora do centro. Recomendação: verificar a estrutura. Com fissura, vale o critério da fissura."
+  },
+  {
+   "id": "pingadeira",
+   "nome": "Pingadeira danificada ou ineficiente",
+   "un": "m",
+   "pag": 60,
+   "termo": "pingadeira",
+   "tipos": null,
+   "ec": {
+    "1": "Dano ou ineficiência causando outros danos, que não mancha de umidade, como desplacamento, em elementos afastados.",
+    "2": "Dano ou ineficiência causando manchas de umidade em elementos afastados ou outros danos como desplacamento no entorno.",
+    "3": "Dano ou ineficiência causando alguma mancha de umidade apenas no entorno.",
+    "4": "Pequenas quebras sem comprometer a eficiência."
+   },
+   "obs": "Mancha em faixa contínua ao longo da borda do balanço (a do buzinote começa no tubo). Ponte sem pingadeira: entra aqui como ineficiente, com o EC pelo que a água causa, e a mancha não vai à parte em Manchas de umidade; recomendação: executar a pingadeira (usuário, 04/11/2026)."
+  },
+  {
+   "id": "rachadura",
+   "nome": "Rachadura ou trinca muito aberta",
+   "un": "m",
+   "pag": 61,
+   "termo": "rachadura|trinca[a-z]* muito abert",
+   "tipos": [
+    "acesso",
+    "concreto_meso",
+    "concreto_super",
+    "protecao"
+   ],
+   "nao_desc": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+   "ec": {
+    "1": "Qualquer extensão desse dano.",
+    "2": null,
+    "3": null,
+    "4": null
+   }
+  },
+  {
+   "id": "recalque_aterro",
+   "nome": "Recalque do aterro de aproximação",
+   "un": "m³",
+   "pag": 62,
+   "termo": "recalq|afund",
+   "tipos": [
+    "acesso"
+   ],
+   "desc": "^aterro",
+   "ec": {
+    "1": "Desnível significativo no acesso à ponte, que obriga redução significativa de velocidade do veículo.",
+    "2": "Desnível significativo no acesso à ponte, com esforços horizontais evidentes na estrutura.",
+    "3": "Fissuras nos acostamentos, sem comprometer significativamente o fluxo de tráfego no acesso.",
+    "4": null
+   }
+  },
+  {
+   "id": "concreto_esmagado",
+   "nome": "Região com concreto esmagado ou rompido",
+   "un": "m²",
+   "pag": 63,
+   "termo": "esmag|concreto rompid|rompimento do concreto",
+   "tipos": [
+    "acesso",
+    "concreto_meso",
+    "concreto_super",
+    "protecao"
+   ],
+   "nao_desc": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+   "ec": {
+    "1": "Regiões superiores a 20% da seção transversal resistente total.",
+    "2": "Regiões de até 20% da seção transversal resistente total.",
+    "3": null,
+    "4": null
+   }
+  },
+  {
+   "id": "viga_ligeira_corrosao",
+   "nome": "Viga com ligeira corrosão",
+   "un": "m",
+   "pag": 64,
+   "termo": "ligeira corros",
+   "tipos": [
+    "metalico"
+   ],
+   "ec": {
+    "1": "Ligeira corrosão em 50% ou mais da superfície do elemento de aço.",
+    "2": "Ligeira corrosão em até 50% da superfície do elemento de aço.",
+    "3": "Ferrugem sardenta (pontual) e/ou deterioração da superfície protetiva do elemento.",
+    "4": "Sem ocorrência ou corrosão insignificante do elemento de aço."
+   }
+  }
+ ],
+ "nao_dano": [
+  {
+   "id": "armadura_exposta",
+   "todo": true,
+   "dano": true,
+   "termo": "^(?!.*(desplac|desagreg|cobrimento|principa|longitudina|perda de secao|broca|estribo|malha|sobressalente|sem (indicio|sinal|evidencia))).*((armadura|ferragem)s? (exposta|aparente|a mostra)|expos[a-z]* d[ae] (armadura|ferragem))",
+   "aviso": "\"armadura exposta\" sozinha não basta: avaliar qual o caso: estribo ou malha sem cobrimento, com o concreto inteiro (p. 21); concreto que soltou (p. 32; com a armadura oxidada, critério da equipe); concreto desagregado (p. 26); ferragem principal exposta em pontos (p. 38)"
+  },
+  {
+   "id": "negativa",
+   "termo": "^sem (indicios?|sinais?|evidencias?|ocorrencia)|^nao (ha|apresenta|foram? (observad|identificad|constatad))",
+   "aviso": "o que não há não se escreve no dano (ex.: \"sem indícios de armadura exposta\"); fica só o dano encontrado"
+  },
+  {
+   "id": "junta_de_concretagem",
+   "termo": "junta (de concretagem|fria)",
+   "aviso": "junta de concretagem é detalhe da construção, não dano; registra-se só o que houver nela (nicho, fissura, infiltração, mancha)"
+  },
+  {
+   "id": "infiltracao_junta",
+   "termo": "infiltra|estanq|vazament|percola|passagem de agua",
+   "tipos": [
+    "junta"
+   ],
+   "aviso": "infiltração não é dano da junta; registrar no elemento abaixo dela (cortina, encontro) como Infiltração no concreto (p. 48)"
+  },
+  {
+   "id": "agua_acumulada",
+   "termo": "acumulo( pontual| localizado)? de agua|agua acumulada|empoca|pocas? d.?agua|(deficiencia|falta|ma) de escoamento|escoamento (deficiente|insuficiente|ineficiente)",
+   "aviso": "água acumulada vai no buzinote (DR1), como buzinote obstruído ou ineficiente (p. 24); fora dele, só como causa provável"
+  },
+  {
+   "id": "nao_visivel",
+   "termo": "submers|encobert|enterrad|soterrad|coberto (por|de)|nao (foi )?possivel (verificar|avaliar|inspecionar|visualizar)|impossibilit|nao visivel|inacessivel",
+   "aviso": "elemento que não dá para ver não é dano e não se escreve na ficha; avalia-se o que está visível"
+  },
+  {
+   "id": "colisao",
+   "termo": "colis|abalroa|batida|impacto de veiculo",
+   "aviso": "colisão não é dano: vai em causa provável; o dano é o que ela deixou"
+  },
+  {
+   "id": "mancha_sem_tipo",
+   "dano": true,
+   "termo": "^(?!.*(umidade|biolog|carbonat|lixivi|eflores|fogo|ferrug|oxid|corros|agua|bolor|mofo|fung|limo|musgo|liquen|branca|marro|escorr)).*mancha",
+   "aviso": "\"mancha\" sozinha não se usa: escrever o tipo (umidade p. 54, biológica p. 52, lixiviação/carbonatação p. 50, fogo p. 53); sujeira não é dano"
+  },
+  {
+   "id": "vegetacao",
+   "termo": "vegeta|(^| )mato|capim|arbust|raiz|raizes",
+   "aviso": "vegetação vai em causa provável; o dano é o que ela deixou"
+  },
+  {
+   "id": "detritos",
+   "termo": "detrit|material (solto|acumulado|arenoso)|acumulo de material|lama|entulho|terra|areia|obstruid",
+   "aviso": "detrito não é dano: vai em causa provável, com a recomendação de limpeza"
+  },
+  {
+   "id": "sujidade",
+   "termo": "sujidade|sujeira|sujo|pichac|lixo",
+   "aviso": "sujidade e pichação não são dano e não se registram"
+  },
+  {
+   "id": "desgaste",
+   "termo": "desgast|deterioracao superficial|dano superficial",
+   "aviso": "desgaste sem perda de material não é dano; com perda, é Desagregação (p. 30) ou desplacamento (com armadura exposta, p. 32)"
+  },
+  {
+   "id": "buraco",
+   "dano": true,
+   "termo": "buraco|furo|cavidade",
+   "aviso": "escrever o dano da Cartilha: Desagregação (p. 30), desplacamento (com armadura exposta, p. 32) ou Nicho de concretagem (p. 55)"
+  },
+  {
+   "id": "danificado",
+   "dano": true,
+   "termo": "danific|avaria|defeito|deterior",
+   "aviso": "\"danificado\" sozinho não se usa: escrever o dano da Cartilha do material (concreto, aço, madeira)"
+  }
+ ],
+ "lista": {
+  "concreto_super": [
+   "fissura_protendido",
+   "fissura_superficial",
+   "fissura_profunda_fina",
+   "fissura_aberta",
+   "rachadura",
+   "desagregacao",
+   "desagregado_sem_armadura",
+   "desagregado_armadura_oxidada",
+   "desplacamento_armadura",
+   "desplacamento_armadura_oxidada",
+   "armadura_sem_cobrimento",
+   "ferragem_exposta",
+   "ferragem_muito_oxidada",
+   "concreto_esmagado",
+   "nicho",
+   "infiltracao",
+   "lixiviacao",
+   "manchas_umidade",
+   "mancha_biologica",
+   "manchas_fogo",
+   "fragmentacao_fogo",
+   "pingadeira"
+  ],
+  "concreto_meso": [
+   "fissura_protendido",
+   "fissura_superficial",
+   "fissura_profunda_fina",
+   "fissura_aberta",
+   "rachadura",
+   "desagregacao",
+   "desagregado_sem_armadura",
+   "desagregado_armadura_oxidada",
+   "desplacamento_armadura",
+   "desplacamento_armadura_oxidada",
+   "armadura_sem_cobrimento",
+   "ferragem_exposta",
+   "ferragem_muito_oxidada",
+   "concreto_esmagado",
+   "nicho",
+   "infiltracao",
+   "lixiviacao",
+   "manchas_umidade",
+   "mancha_biologica",
+   "manchas_fogo",
+   "fragmentacao_fogo",
+   "pilar_desaprumo",
+   "excentricidade",
+   "pendulo",
+   "estaca_secao_reduzida",
+   "estaca_desconfinada"
+  ],
+  "aparelho": [
+   "aparelho_danificado",
+   "aparelho_distorcao",
+   "aparelho_deslocado",
+   "aparelho_obstruido"
+  ],
+  "junta": [
+   "junta",
+   "junta_encoberta",
+   "berco_junta"
+  ],
+  "protecao": [
+   "guarda_corpo",
+   "guarda_rodas",
+   "calcada",
+   "ancoragem_defensa",
+   "defensa_inexistente",
+   "defensa_danificada",
+   "corrosao_aco",
+   "corrosao_avancada",
+   "madeira",
+   "fissura_superficial",
+   "fissura_profunda_fina",
+   "fissura_aberta",
+   "rachadura",
+   "desagregacao",
+   "desagregado_sem_armadura",
+   "desagregado_armadura_oxidada",
+   "desplacamento_armadura",
+   "desplacamento_armadura_oxidada",
+   "armadura_sem_cobrimento",
+   "ferragem_exposta",
+   "ferragem_muito_oxidada",
+   "concreto_esmagado",
+   "nicho",
+   "infiltracao",
+   "lixiviacao",
+   "manchas_umidade",
+   "mancha_biologica",
+   "manchas_fogo",
+   "fragmentacao_fogo"
+  ],
+  "acesso": [
+   "buraco_acesso",
+   "desnivel_acesso",
+   "recalque_aterro",
+   "erosao_talude",
+   "gabiao",
+   "fissura_superficial",
+   "fissura_profunda_fina",
+   "fissura_aberta",
+   "rachadura",
+   "desagregacao",
+   "desagregado_sem_armadura",
+   "desagregado_armadura_oxidada",
+   "desplacamento_armadura",
+   "desplacamento_armadura_oxidada",
+   "armadura_sem_cobrimento",
+   "ferragem_exposta",
+   "ferragem_muito_oxidada",
+   "concreto_esmagado",
+   "nicho",
+   "infiltracao",
+   "lixiviacao",
+   "manchas_umidade",
+   "mancha_biologica",
+   "manchas_fogo",
+   "fragmentacao_fogo"
+  ],
+  "drenagem": [
+   "buzinote"
+  ],
+  "pavimento": [
+   "pavimento"
+  ],
+  "madeira": [
+   "madeira",
+   "pilar_desaprumo"
+  ],
+  "metalico": [
+   "corrosao_aco",
+   "corrosao_avancada",
+   "viga_ligeira_corrosao",
+   "aco_rompido",
+   "flambagem",
+   "pilar_desaprumo",
+   "estaca_secao_reduzida",
+   "estaca_desconfinada"
+  ]
+ },
+ "lista_desc": {
+  "ancoragem_defensa": "defensa",
+  "defensa_inexistente": "defensa",
+  "defensa_danificada": "defensa",
+  "fissura_protendido": "proten",
+  "pendulo": "^pendulo",
+  "estaca_secao_reduzida": "^estaca|tubul",
+  "estaca_desconfinada": "^estaca|tubul",
+  "pilar_desaprumo": "^(pilar|pendulo)",
+  "excentricidade": "^(pilar|bloco|sapata)|tubul",
+  "pingadeira": "laje",
+  "viga_ligeira_corrosao": "viga|longarina"
+ },
+ "lista_nao_desc": {
+  "fissura_superficial": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+  "fissura_profunda_fina": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+  "fissura_aberta": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|proten",
+  "rachadura": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+  "desagregacao": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+  "desagregado_sem_armadura": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto",
+  "desagregado_armadura_oxidada": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto",
+  "desplacamento_armadura": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto",
+  "desplacamento_armadura_oxidada": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto",
+  "armadura_sem_cobrimento": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto",
+  "ferragem_exposta": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto",
+  "ferragem_muito_oxidada": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto",
+  "concreto_esmagado": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto",
+  "nicho": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto",
+  "infiltracao": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+  "lixiviacao": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+  "manchas_umidade": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+  "mancha_biologica": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+  "manchas_fogo": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)",
+  "fragmentacao_fogo": "madeira|rodeiro|defensa|aterro|gabiao|terra armada|pavimento|asfalt|^(?!.*concreto).*(\\baco\\b|metalic)|alvenaria|rocha argamass|ciclopico|bloco de concreto"
+ },
+ "paginas_ver": {
+  "estaca_desconfinada": [
+   37
+  ],
+  "nicho": [
+   56
+  ],
+  "pavimento": [
+   58
+  ]
+ }
+}

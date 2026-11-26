@@ -8,10 +8,12 @@
  *          própria foto do roteiro ("+ Dano aqui") ou avulsas. No relatório, cada foto de dano vem logo depois
  *          da foto do roteiro em que foi tirada; as avulsas vão para o fim.
  * Cartilha (0.8.0): danos e EC pela Cartilha de Bolso do IPR, com a página do dano em tela cheia (📖), também sem sinal.
+ * 0.8.3 (26/11/2026): os critérios da Cartilha vêm com o app (cartilha.json), e não mais no pacote da UL; "Exportar
+ *          várias" salva de uma vez as vistorias marcadas; as fotos vão sempre na qualidade original.
  */
 "use strict";
 
-const VERSAO_APP = "0.8.2";
+const VERSAO_APP = "0.8.3";
 
 /* ---------- armazenamento (IndexedDB) ---------- */
 const BD = {
@@ -153,7 +155,7 @@ const GPS = {
 };
 
 /* ---------- estado ---------- */
-const Estado = { pacote: null, oaes: new Map(), ul: null };
+const Estado = { pacote: null, oaes: new Map(), ul: null, cartilha: null };
 
 async function carregarPacote() {
   const p = await BD.ler("chaves", "pacote");
@@ -224,6 +226,7 @@ async function rotear() {
     if (rota === "avaliacao" && arg) return telaAvaliacao(decodeURIComponent(arg));
     if (rota === "anotacoes" && arg) return telaAnotacoes(decodeURIComponent(arg));
     if (rota === "exportar" && arg) return telaExportar(decodeURIComponent(arg));
+    if (rota === "exportar-varias") return telaExportarVarias();
     if (rota === "elemento" && arg) return telaElemento(decodeURIComponent(arg), Number(partes[2]));
     // #/extra/<vistoria>/novo[/<foto do roteiro>]: foto extra (vista complementar, sem dano)
     if (rota === "extra" && arg) return telaDano(decodeURIComponent(arg), "novo", partes[3] ? Number(partes[3]) : null, true);
@@ -245,9 +248,11 @@ function telaDados(primeiroUso) {
       pelo <code>exportar_app.py</code>. Depois disso o app funciona sem internet.</p></div>` : ""}
     ${p ? `<div class="cartao"><h3>Pacote atual</h3>
       <p><b>${esc(nomeUnidade(Estado.ul))}</b> · ${p.oaes.length} OAEs · gerado em ${esc(p.gerado_em)}</p>
-      ${p.cartilha ? `<p class="suave" id="cartilha-status">Cartilha de Bolso: conferindo as páginas no aparelho…</p>` : ""}
       <p class="suave">Carregar um pacote novo substitui os dados das OAEs. As vistorias já feitas não são apagadas;
       as de outra UL ficam guardadas e abrem quando o pacote dela for carregado.</p></div>` : ""}
+    ${cartilha() ? `<div class="cartao"><h3>Cartilha de Bolso</h3>
+      <p class="suave">${esc(textoCriterios())}</p>
+      <p class="suave" id="cartilha-status">Páginas: conferindo no aparelho…</p></div>` : ""}
     <div class="botoes">
       <label class="botao">Escolher arquivo do pacote
         <input id="arquivo" type="file" accept=".json,application/json" hidden></label>
@@ -309,7 +314,8 @@ async function telaInicio() {
   $("#tela").innerHTML = `
     ${pendentes.length ? `<div class="cartao" style="border-color:var(--alerta)"><p><b>${pendentes.length} vistoria(s) com alterações não exportadas.</b>
       Até exportar, elas só existem neste celular: exporte ao fim de cada OAE (o arquivo também serve de cópia de segurança).</p></div>` : ""}
-    <div class="botoes"><a class="botao" href="#/nova">Nova vistoria</a></div>
+    <div class="botoes"><a class="botao" href="#/nova">Nova vistoria</a>${vs.length > 1
+      ? `<a class="botao secundario" href="#/exportar-varias">Exportar várias</a>` : ""}</div>
     <h2>Vistorias neste celular</h2>
     ${itens || `<div class="vazio">Nenhuma vistoria ainda.</div>`}
     ${outras ? `<h2>De outra UL (carregue o pacote dela para abrir)</h2>${outras}` : ""}
@@ -807,12 +813,31 @@ async function telaFoto(vid, n) {
 }
 
 /* ---------- Cartilha de Bolso do IPR (0.8.0) ----------
- * Danos e EC pela Cartilha de Bolso de Inspeção de Pontes (regra cartilha-ec-dos-danos, 03/11/2026). Os dados vêm no
- * pacote (exportar_app.py, cartilha.para_app) e a lógica é a do cartilha.py, com as mesmas regex sobre o texto sem
- * acento: o importar_vistoria.py e o checar_fichas.py conferem igual no escritório. EC que não combina com a Cartilha:
- * o app só avisa, não impede (usuário, 04/11/2026). Pacote sem a Cartilha (kit das outras ULs ainda sem o cartilha.py):
- * ficam a lista de antes (DANOS_POR_TIPO) e os botões de EC sem critério. */
-const cartilha = () => Estado.pacote?.cartilha || null;
+ * Danos e EC pela Cartilha de Bolso de Inspeção de Pontes (regra cartilha-ec-dos-danos, 03/11/2026). Desde a 0.8.3
+ * (26/11/2026) os critérios vêm com o app (cartilha.json, que o publicar_app.py gera do banco-app\cartilha.py da pasta
+ * de consulta): a regra nova chega sozinha aos celulares das três ULs, sem pacote novo. O pacote da UL traz só os danos
+ * principais de cada elemento (el.cartilha). A lógica é a do cartilha.py, com as mesmas regex sobre o texto sem acento:
+ * o importar_vistoria.py e o checar_fichas.py conferem igual no escritório. EC que não combina com a Cartilha: o app só
+ * avisa, não impede (usuário, 04/11/2026). Sem critério nenhum (app que nunca abriu com internet desde a 0.8.3 e pacote
+ * antigo sem a Cartilha): ficam a lista de antes (DANOS_POR_TIPO) e os botões de EC sem critério. */
+// critérios guardados no aparelho (loja "chaves", chave "cartilha"); os do pacote antigo, que ainda trazia a Cartilha,
+// só valem enquanto o app não tiver os dele
+const cartilha = () => Estado.cartilha || Estado.pacote?.cartilha || null;
+async function atualizarCartilha() {
+  try {
+    const r = await fetch("cartilha.json", { cache: "no-cache" });
+    if (!r.ok) return;
+    const c = await r.json();
+    if (c?.tipo !== "criterios-cartilha" || !Array.isArray(c.danos) || !c.danos.length) return;
+    const primeira = !Estado.cartilha;
+    Estado.cartilha = c;
+    await BD.gravar("chaves", c, "cartilha");
+    if (primeira) baixarCartilha().catch(e => console.warn("cartilha:", e));
+  } catch (e) { console.warn("cartilha.json:", e); }   // sem rede: ficam os guardados no aparelho
+}
+const textoCriterios = () => Estado.cartilha?.atualizado_em
+  ? `Critérios de EC de ${dataBR(Estado.cartilha.atualizado_em.slice(0, 10))} ${Estado.cartilha.atualizado_em.slice(11)}: vêm com o app e se atualizam sozinhos quando ele abre com internet.`
+  : "Critérios de EC do pacote da UL: passam a vir com o app quando ele abrir com internet.";
 const _regexCartilha = {};
 const cartilhaRe = p => _regexCartilha[p] || (_regexCartilha[p] = new RegExp(p));
 const cartilhaNormal = t => String(t ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
@@ -1097,9 +1122,9 @@ async function baixarCartilha() {
   })().finally(() => { baixarCartilha.indo = null; });
   return baixarCartilha.indo;
 }
-const textoCartilha = n => n == null ? "Cartilha de Bolso: este navegador não guarda as páginas no aparelho; o 📖 precisa de internet."
-  : n >= PAGINAS_CARTILHA.length ? `Cartilha de Bolso: as ${PAGINAS_CARTILHA.length} páginas estão no aparelho (o 📖 funciona sem sinal).`
-  : `Cartilha de Bolso: ${n} de ${PAGINAS_CARTILHA.length} páginas no aparelho. As que faltam baixam sozinhas quando o app abre com internet (5,6 MB ao todo).`;
+const textoCartilha = n => n == null ? "Páginas: este navegador não as guarda no aparelho; o 📖 precisa de internet."
+  : n >= PAGINAS_CARTILHA.length ? `Páginas: as ${PAGINAS_CARTILHA.length} estão no aparelho (o 📖 funciona sem sinal).`
+  : `Páginas: ${n} de ${PAGINAS_CARTILHA.length} no aparelho. As que faltam baixam sozinhas quando o app abre com internet (5,6 MB ao todo).`;
 
 /* ---------- fotos de dano ---------- */
 // tipos de dano por tipo de elemento (termos da planilha de patologias da equipe; o usuário pediu a lista filtrada
@@ -2134,9 +2159,10 @@ async function telaAnotacoes(vid) {
 }
 
 /* ---------- exportar (parte 6.1) ----------
- * Um único .zip com a vistoria (JSON no formato do gerar.py) e as fotos (originais ou reduzidas a ~2000 px),
- * enviado pelo "Compartilhar" do Android (OneDrive, WhatsApp, e-mail...) ou salvo no celular. Montado aqui mesmo,
- * sem internet: zip sem compressão (as fotos já são JPEG), com CRC32. */
+ * Um .zip por vistoria, com a vistoria (JSON no formato do gerar.py) e as fotos na qualidade original (a opção de
+ * reduzi-las saiu na 0.8.3), salvo na pasta Downloads do celular e mandado ao PC pelo WhatsApp ou pelo OneDrive. Uma
+ * vistoria por vez ou várias de uma vez ("Exportar várias", 0.8.3). Montado aqui mesmo, sem internet: zip sem
+ * compressão (as fotos já são JPEG), com CRC32. */
 const CRC_TAB = (() => {
   const t = new Uint32Array(256);
   for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
@@ -2178,15 +2204,6 @@ async function montarZip(arquivos, progresso) {
   fim.setUint16(8, arquivos.length, true); fim.setUint16(10, arquivos.length, true);
   fim.setUint32(12, tamCentral, true); fim.setUint32(16, pos, true); fim.setUint16(20, 0, true);
   return new Blob([...partes, ...central, fim.buffer], { type: "application/zip" });
-}
-async function reduzirFoto(blob, lado = 2000) {
-  const img = await createImageBitmap(blob);
-  const k = Math.min(1, lado / Math.max(img.width, img.height));
-  if (k === 1) return blob;
-  const c = document.createElement("canvas");
-  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-  return new Promise(ok => c.toBlob(b => ok(b || blob), "image/jpeg", 0.88));
 }
 const mb = bytes => `${num(bytes / 1048576, bytes < 10485760 ? 1 : 0)} MB`;
 const horaLocal = iso => new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
@@ -2240,6 +2257,63 @@ function conferencia(v, o) {
   return itens;
 }
 
+/* nome do .zip de uma vistoria (o importar_vistoria.py procura vistoria_*.zip) */
+const nomeZipDe = v => `vistoria_${v.oae}_${v.data}.zip`;
+/* foto f da vistoria v entre as guardadas no aparelho (loja "fotos": uma por foto do roteiro e por foto de dano ou extra) */
+const blobFoto = (v, lojas, f) => lojas.find(x => x.id === (f.roteiro != null ? `${v.id}#R${f.roteiro}` : `${v.id}#D${f.dano}`))?.blob;
+const tamanhoFotos = (v, lojas) => v.fotos.reduce((s, f) => s + (blobFoto(v, lojas, f)?.size || 0), 0);
+
+/* o .zip de uma vistoria: o JSON e as fotos, sempre na qualidade original (0.8.3). lojas: as fotos guardadas dela */
+async function montarExportacao(v, lojas, passo) {
+  const arquivos = v.fotos.map(f => ({ nome: `fotos/${f.arquivo}`, blob: blobFoto(v, lojas, f) })).filter(a => a.blob);
+  const { id, criado_em, atualizado_em, ...saida } = v;
+  const exportado_em = new Date().toISOString();
+  const json = { ...saida, app_versao: VERSAO_APP, exportado_em, pasta_fotos: "fotos" };
+  arquivos.unshift({ nome: `vistoria_${v.oae}_${v.data}.json`, blob: new Blob([JSON.stringify(json, null, 1)], { type: "application/json" }) });
+  const zip = await montarZip(arquivos, (k, n) => passo?.(`montando o arquivo: ${k} de ${n}…`, k / n));
+  return { arquivo: new File([zip], nomeZipDe(v), { type: "application/zip" }), exportado_em };
+}
+
+/* salva o .zip na pasta Downloads do celular e marca a vistoria como exportada (só isso muda nela) */
+async function salvarExportacao(vid, r) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(r.arquivo);
+  a.download = r.arquivo.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 300000);
+  const vv = await BD.ler("vistorias", vid);
+  vv.exportada_em = r.exportado_em;
+  vv.exportacao = { arquivo: r.arquivo.name, como: "salvo no celular", tamanho: r.arquivo.size };
+  await BD.gravar("vistorias", vv);
+}
+
+/* como mandar ao computador o que foi salvo. O Chrome não deixa o app compartilhar arquivo .zip (bloqueio de segurança
+ * dele): o envio é pelo WhatsApp ou pelo app do OneDrive ou do Google Drive. No PC, o importar_vistoria.py acha os zips
+ * na pasta de vistorias recebidas e na pasta Downloads */
+function htmlEnviar(nomes) {
+  const um = nomes.length === 1, quais = um ? `<b>${esc(nomes[0])}</b>` : `os ${nomes.length} arquivos`;
+  return `<h3>Enviar para o computador</h3>
+    <p>${um ? "O arquivo fica" : "Os arquivos ficam"} na pasta <b>Downloads</b> do celular${um ? "." : ":"}</p>
+    ${um ? "" : `<ul class="faltas">${nomes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`}
+    <p><b>Pelo WhatsApp:</b> na conversa com o escritório, toque no clipe 📎 → <b>Documento</b> → Downloads →
+      ${um ? quais : `${quais} (toque e segure para marcar vários)`}.</p>
+    <p><b>Pelo OneDrive ou Google Drive:</b> no app, abra a pasta das vistorias recebidas${Estado.ul === "ulpalmas"
+      ? " (OneDrive da empresa: <b>Claude Code › outputs › Vistoria OAE › vistorias recebidas</b>)" : ""} → <b>+</b> →
+      <b>Carregar</b> → Downloads → ${quais}.</p>
+    <p class="suave">O Chrome não deixa o app compartilhar arquivo .zip direto (bloqueio de segurança dele), por isso o
+      envio é feito por um desses apps. ${um ? "A vistoria continua" : "As vistorias continuam"} neste celular até você
+      ${um ? "excluí-la" : "excluí-las"}.</p>`;
+}
+const htmlProgresso = () => `<div id="progresso" class="cartao" hidden><p id="prog-txt"></p>
+  <div style="height:8px;background:#e5e9ef;border-radius:4px"><div id="prog-barra" style="height:8px;border-radius:4px;background:var(--azul);width:0"></div></div></div>`;
+const mostrarProgresso = (txt, frac) => {
+  const p = $("#progresso");
+  if (!p) return;   // saiu da tela
+  p.hidden = false;
+  $("#prog-txt").textContent = txt;
+  $("#prog-barra").style.width = `${Math.round(frac * 100)}%`;
+};
+
 async function telaExportar(vid) {
   const v = await BD.ler("vistorias", vid);
   const o = v && oaeDe(v);
@@ -2247,9 +2321,7 @@ async function telaExportar(vid) {
   cabecalho("Exportar vistoria", `${o.item}. ${o.nome}`, `#/vistoria/${enc(vid)}`);
   const conf = conferencia(v, o);
   const lojas = (await BD.todos("fotos")).filter(f => f.vistoria === vid);
-  const blobDe = f => lojas.find(x => x.id === (f.roteiro != null ? `${vid}#R${f.roteiro}` : `${vid}#D${f.dano}`))?.blob;
-  const total = v.fotos.reduce((s, f) => s + (blobDe(f)?.size || 0), 0);
-  const nomeZip = `vistoria_${v.oae}_${v.data}.zip`;
+  const nomeZip = nomeZipDe(v);
   $("#tela").innerHTML = `
     <div class="cartao"><h3>Conferência</h3>
       ${conf.map(c => `<p>${c.ok ? "✅" : "⚠️"} ${esc(c.texto)}</p>${c.lista.length
@@ -2257,70 +2329,118 @@ async function telaExportar(vid) {
       <p class="suave">Pode exportar mesmo com pendências (por exemplo, como cópia de segurança no meio da vistoria).</p></div>
     <div class="cartao"><h3>Arquivo</h3>
       <p><b>${esc(nomeZip)}</b></p>
-      <p class="suave">${v.fotos.length} foto(s) · ${mb(total)} nas fotos originais${v.exportada_em ? ` · última exportação: ${esc(horaLocal(v.exportada_em))}` : ""}</p>
-      <label class="campo" style="display:flex;gap:10px;align-items:center;margin-top:10px">
-        <input id="reduzir" type="checkbox" style="width:24px;height:24px">
-        <span style="margin:0;font-weight:600">Reduzir as fotos (~2000 px) — arquivo bem menor, para enviar pelo 4G</span></label>
-    </div>
-    <div id="progresso" class="cartao" hidden><p id="prog-txt"></p>
-      <div style="height:8px;background:#e5e9ef;border-radius:4px"><div id="prog-barra" style="height:8px;border-radius:4px;background:var(--azul);width:0"></div></div></div>
+      <p class="suave">${v.fotos.length} foto(s) na qualidade original · ${mb(tamanhoFotos(v, lojas))}${v.exportada_em
+        ? ` · última exportação: ${esc(horaLocal(v.exportada_em))}` : ""}</p></div>
+    ${htmlProgresso()}
     <div class="botoes">
       <button id="salvar" class="botao">Salvar o arquivo no celular</button>
     </div>
-    <div id="enviar" class="cartao" ${v.exportada_em ? "" : "hidden"}><h3>Enviar para o computador (OneDrive)</h3>
-      <p>O arquivo fica na pasta <b>Downloads</b> do celular. Mande para a pasta
-        <b>Claude outputs › Vistoria OAE › vistorias recebidas</b> do OneDrive, de um destes jeitos:</p>
-      <p><b>Pelo app OneDrive:</b> abra a pasta "vistorias recebidas" → toque em <b>+</b> → <b>Carregar</b> →
-        Downloads → <b>${esc(nomeZip)}</b>.</p>
-      <p><b>Pelo app de arquivos:</b> Downloads → toque e segure <b>${esc(nomeZip)}</b> → <b>Compartilhar</b> →
-        OneDrive → escolha a pasta "vistorias recebidas".</p>
-      <p class="suave">O Chrome não deixa o app compartilhar arquivo .zip direto (bloqueio de segurança dele), por isso
-        o envio é feito por um desses apps. A vistoria continua neste celular até você excluí-la.</p></div>`;
-
-  const preparar = async () => {
-    const reduzir = $("#reduzir").checked;
-    const botoes = [$("#salvar")];
-    botoes.forEach(b => { b.disabled = true; });
-    $("#progresso").hidden = false;
-    const passo = (txt, frac) => { $("#prog-txt").textContent = txt; $("#prog-barra").style.width = `${Math.round(frac * 100)}%`; };
+    <div id="enviar" class="cartao" ${v.exportada_em ? "" : "hidden"}>${htmlEnviar([nomeZip])}</div>`;
+  const botao = $("#salvar");
+  botao.onclick = async () => {
+    botao.disabled = true;
     try {
-      const arquivos = [];
-      for (const [i, f] of v.fotos.entries()) {
-        let b = blobDe(f);
-        if (!b) continue;
-        if (reduzir) { passo(`Reduzindo foto ${i + 1} de ${v.fotos.length}…`, i / v.fotos.length / 2); b = await reduzirFoto(b); }
-        arquivos.push({ nome: `fotos/${f.arquivo}`, blob: b });
-      }
-      const { id, criado_em, atualizado_em, ...saida } = v;
-      const exportado_em = new Date().toISOString();
-      const json = { ...saida, app_versao: VERSAO_APP, exportado_em, fotos_reduzidas: reduzir, pasta_fotos: "fotos" };
-      arquivos.unshift({ nome: `vistoria_${v.oae}_${v.data}.json`, blob: new Blob([JSON.stringify(json, null, 1)], { type: "application/json" }) });
-      const zip = await montarZip(arquivos, (k, n) => passo(`Montando o arquivo: ${k} de ${n}…`, (reduzir ? 0.5 : 0) + k / n / (reduzir ? 2 : 1)));
-      passo(`Pronto: ${mb(zip.size)}`, 1);
-      return { arquivo: new File([zip], nomeZip, { type: "application/zip" }), exportado_em, reduzir };
-    } finally {
-      botoes.forEach(b => { b.disabled = false; });
-    }
-  };
-  const marcar = async (r, como) => {
-    const vv = await BD.ler("vistorias", vid);
-    vv.exportada_em = r.exportado_em;
-    vv.exportacao = { arquivo: nomeZip, como, fotos_reduzidas: r.reduzir, tamanho: r.arquivo.size };
-    await BD.gravar("vistorias", vv);
-  };
-  $("#salvar").onclick = async () => {
-    try {
-      const r = await preparar();
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(r.arquivo);
-      a.download = nomeZip;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      await marcar(r, "salvo no celular");
+      const r = await montarExportacao(v, lojas, (txt, frac) => mostrarProgresso(txt[0].toUpperCase() + txt.slice(1), frac));
+      mostrarProgresso(`Pronto: ${mb(r.arquivo.size)}`, 1);
+      await salvarExportacao(vid, r);
+      if (!document.body.contains(botao)) return;
       $("#enviar").hidden = false;
       $("#enviar").scrollIntoView({ behavior: "smooth" });
-      avisar("Arquivo salvo na pasta Downloads. Agora envie para o OneDrive.", 4000);
+      avisar("Arquivo salvo na pasta Downloads. Agora mande para o computador.", 4000);
     } catch (e) { console.error(e); avisar("Não foi possível exportar: " + e.message, 6000); }
+    finally { botao.disabled = false; }
+  };
+}
+
+/* ---------- exportar várias (0.8.3) ----------
+ * As vistorias marcadas, cada uma no seu .zip, igual ao da tela de uma vistoria (o importar_vistoria.py lê igual), uma
+ * depois da outra. Um arquivo por vistoria, e não um só com todas: cada um cabe no WhatsApp (até 2 GB) e no zip sem
+ * ZIP64 (até 4 GB), e o celular monta um de cada vez. Vêm marcadas as que têm alterações não exportadas. Do segundo
+ * arquivo em diante, o Chrome pede na primeira vez a permissão de baixar vários arquivos (fica valendo para o site). */
+const situacaoExport = v => naoExportada(v)
+  ? (v.exportada_em ? "⚠ alterações depois da última exportação" : "⚠ ainda não exportada")
+  : v.exportada_em ? `exportada em ${horaLocal(v.exportada_em)}` : "sem fotos nem avaliação";
+
+async function telaExportarVarias() {
+  cabecalho("Exportar várias", nomeUnidade(Estado.ul), "#/");
+  const vs = (await BD.todos("vistorias")).filter(v => ulDe(v) === Estado.ul && oaeDe(v))
+    .sort((a, b) => (b.atualizado_em || "").localeCompare(a.atualizado_em || ""));
+  if (!vs.length) { location.hash = "#/"; return; }
+  const lojas = await BD.todos("fotos");
+  const fotosDe = vid => lojas.filter(f => f.vistoria === vid);
+  const itens = vs.map(v => {
+    const o = oaeDe(v), pend = conferencia(v, o).filter(c => !c.ok).length;
+    return `<label class="lista-item linha" style="align-items:flex-start;justify-content:flex-start">
+      <input type="checkbox" value="${esc(v.id)}" ${naoExportada(v) ? "checked" : ""} style="width:24px;height:24px;flex:none;margin:2px 0 0">
+      <div style="flex:1;min-width:0">
+        <div class="linha"><span class="nome">${esc(`${o.item}. ${o.nome}`)}</span><span class="selo">${esc(v.tipo_inspecao)}</span></div>
+        <div class="detalhe">${dataBR(v.data)} · ${v.fotos.length} foto(s) · ${mb(tamanhoFotos(v, fotosDe(v.id)))}</div>
+        <div class="detalhe sit"${naoExportada(v) ? ` style="color:var(--alerta);font-weight:600"` : ""}>${esc(situacaoExport(v))}</div>
+        ${pend ? `<div class="detalhe">Conferência: ${pend} ${pend === 1 ? "item pendente" : "itens pendentes"} ·
+          <a href="#/exportar/${enc(v.id)}">ver</a></div>` : ""}
+      </div></label>`;
+  }).join("");
+  $("#tela").innerHTML = `
+    <div class="cartao"><p>Marque as vistorias e toque em <b>Salvar</b>: cada uma vira um arquivo .zip na pasta Downloads
+      do celular, com as fotos na qualidade original. Já vêm marcadas as que têm alterações não exportadas.</p>
+      <p class="suave">Na primeira vez, o Chrome pergunta se este site pode baixar vários arquivos: toque em <b>Permitir</b>.</p></div>
+    <div class="botoes"><button id="todas" class="botao secundario"></button></div>
+    <div id="lista" style="margin-top:12px">${itens}</div>
+    ${htmlProgresso()}
+    <div class="botoes"><button id="salvar" class="botao"></button></div>
+    <div id="enviar" class="cartao" hidden></div>`;
+  const caixas = [...document.querySelectorAll("#lista input")];
+  const botao = $("#salvar"), todas = $("#todas");
+  const marcadas = () => caixas.filter(c => c.checked).map(c => c.value);
+  const atualizar = () => {
+    const n = marcadas().length;
+    botao.textContent = n ? `Salvar ${n === 1 ? "1 arquivo" : `${n} arquivos`} no celular` : "Marque as vistorias acima";
+    botao.disabled = !n;
+    todas.textContent = n === caixas.length ? "Desmarcar todas" : "Marcar todas";
+  };
+  caixas.forEach(c => { c.onchange = atualizar; });
+  todas.onclick = () => {
+    const marcar = marcadas().length !== caixas.length;
+    caixas.forEach(c => { c.checked = marcar; });
+    atualizar();
+  };
+  atualizar();
+  botao.onclick = async () => {
+    const ids = marcadas();
+    if (!ids.length) return;
+    const travar = sim => [botao, todas, ...caixas].forEach(b => { b.disabled = sim; });
+    travar(true);
+    const salvos = [];
+    try {
+      for (const [k, vid] of ids.entries()) {
+        if (!document.body.contains(botao)) return;   // saiu da tela: para aqui (as já salvas ficam marcadas como exportadas)
+        const v = vs.find(x => x.id === vid);
+        const r = await montarExportacao(v, fotosDe(vid),
+          (txt, frac) => mostrarProgresso(`Arquivo ${k + 1} de ${ids.length}: ${txt}`, (k + frac) / ids.length));
+        if (salvos.length) await new Promise(ok => setTimeout(ok, 1200));   // um intervalo entre um download e o seguinte
+        await salvarExportacao(vid, r);
+        salvos.push(r.arquivo.name);
+        const c = caixas.find(x => x.value === vid), sit = c.parentElement.querySelector(".sit");
+        c.checked = false;
+        sit.textContent = `salva agora (${mb(r.arquivo.size)})`;
+        sit.style.color = "var(--ok)";
+      }
+      mostrarProgresso(`Pronto: ${salvos.length === 1 ? "1 arquivo" : `${salvos.length} arquivos`} na pasta Downloads`, 1);
+      avisar(`${salvos.length === 1 ? "Arquivo salvo" : `${salvos.length} arquivos salvos`} na pasta Downloads. Agora mande para o computador.`, 4000);
+    } catch (e) {
+      console.error(e);
+      avisar(`Não foi possível exportar${salvos.length ? ` (${salvos.length} já salva${salvos.length > 1 ? "s" : ""})` : ""}: ${e.message}`, 6000);
+    } finally {
+      if (document.body.contains(botao)) {
+        travar(false);
+        atualizar();
+        if (salvos.length) {
+          $("#enviar").innerHTML = htmlEnviar(salvos);
+          $("#enviar").hidden = false;
+          $("#enviar").scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    }
   };
 }
 
@@ -2344,11 +2464,13 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 
 /* ---------- início ---------- */
 window.addEventListener("hashchange", rotear);
-carregarPacote().then(() => {
+carregarPacote().then(async () => {
+  Estado.cartilha = (await BD.ler("chaves", "cartilha")) || null;   // critérios guardados: a tela abre sem esperar a rede
+  atualizarCartilha();   // em segundo plano: os critérios do app publicado
   baixarCartilha().catch(e => console.warn("cartilha:", e));   // em segundo plano: as páginas que faltam no aparelho
   return rotear();
 }).catch(e => {
   $("#tela").innerHTML = `<div class="cartao"><h3>Não foi possível abrir o armazenamento</h3><p>${esc(e.message)}</p></div>`;
 });
-// sinal de volta (ex.: celular saiu da área sem cobertura): completa as páginas da Cartilha
-window.addEventListener("online", () => { baixarCartilha().catch(e => console.warn("cartilha:", e)); });
+// sinal de volta (ex.: celular saiu da área sem cobertura): critérios novos e páginas que faltam da Cartilha
+window.addEventListener("online", () => { atualizarCartilha(); baixarCartilha().catch(e => console.warn("cartilha:", e)); });
