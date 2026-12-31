@@ -52,13 +52,17 @@ h2 { font-size: 1rem; margin: 20px 0 8px; color: var(--suave); text-transform: u
 .linha { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .botao {
   display: block; width: 100%; min-height: 52px; border-radius: var(--raio);
-  border: 0; background: var(--azul); color: #fff; font-size: 1.02rem; font-weight: 600;
+  border: 0; background: var(--azul); color: #fff; font-family: inherit; font-size: 1.02rem; font-weight: 600;
   padding: 12px 16px; cursor: pointer; text-align: center; text-decoration: none;
 }
 .botao:active { background: var(--azul-escuro); }
 .botao.secundario { background: #fff; color: var(--azul); border: 2px solid var(--azul); }
 .botao.perigo { background: #fff; color: var(--erro); border: 2px solid var(--erro); }
 .botao[disabled] { opacity: .45; cursor: default; }
+.botao.pequeno { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 10px; font-size: .92rem; border-radius: 9px; }
+.titulo-grupo .botao { width: auto; min-height: 40px; margin: 12px 0 8px; }
+[data-j], [data-dano-ant] { scroll-margin-top: 76px; }
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
 .botoes { display: grid; gap: 10px; margin-top: 12px; }
 .lista-item {
   display: block; width: 100%; text-align: left; font: inherit; color: inherit;
@@ -75,6 +79,7 @@ h2 { font-size: 1rem; margin: 20px 0 8px; color: var(--suave); text-transform: u
 }
 .selo.ok { background: #e3f3e8; color: var(--ok); }
 .selo.alerta { background: #fdf0e1; color: var(--alerta); }
+.selo.erro { background: #fdecea; color: var(--erro); }
 .campo { display: block; margin: 12px 0; }
 .campo > span { display: block; font-weight: 600; margin-bottom: 6px; }
 input[type=text], input[type=date], input[type=search], textarea, select {
@@ -89,6 +94,8 @@ input[type=text], input[type=date], input[type=search], textarea, select {
 .opcoes input { position: absolute; opacity: 0; pointer-events: none; }
 .opcoes input:checked + span { color: var(--azul); }
 .opcoes label:has(input:checked) { border-color: var(--azul); background: #e8eef6; }
+.opcoes.tres { grid-template-columns: repeat(3, 1fr); }
+.opcoes.tres label { font-size: .88rem; padding: 4px 6px; text-align: center; line-height: 1.25; }
 .gps { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--suave); margin: 4px 0 10px; }
 .gps .ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--borda); flex: none; }
 .gps.ativo .ponto { background: var(--ok); }
@@ -147,6 +154,25 @@ details summary { cursor: pointer; color: var(--azul); font-weight: 600; margin:
 .campo.falta .ecs, .notas.falta { outline: 2px solid var(--erro); outline-offset: 3px; border-radius: 10px; }
 .faltas { margin: 6px 0 4px; padding-left: 20px; }
 .faltas li { margin: 4px 0; }
+/* danos da vistoria anterior na avaliação, painel da campanha e documentos (0.9.0) */
+.respostas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
+.respostas button {
+  min-height: 44px; border: 2px solid var(--borda); border-radius: 10px; background: #fff; color: var(--texto);
+  font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; padding: 4px 6px;
+}
+.respostas button.marcada { border-color: var(--azul); background: #e8eef6; color: var(--azul); }
+.dano-ant { border-top: 1px solid var(--borda); margin-top: 10px; padding-top: 10px; }
+.anterior { background: #f3f6fa; border-radius: 10px; padding: 2px 12px; margin-bottom: 10px; }
+.anterior .miniaturas:not(:empty) { margin-bottom: 10px; }
+.marcar { margin: 8px 0; }
+.marcar h4 { margin: 12px 0 4px; font-size: .88rem; color: var(--suave); }
+.marcar label, .marcar-opcao { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.marcar label { border-bottom: 1px solid var(--borda); }
+.marcar input, .marcar-opcao input { width: 24px; height: 24px; flex: none; margin: 0; }
+.barra-prog { height: 8px; background: #e5e9ef; border-radius: 4px; margin-top: 8px; overflow: hidden; }
+.barra-prog div { height: 8px; background: var(--ok); border-radius: 4px; }
+.linha.doc { align-items: center; padding: 8px 0; border-top: 1px solid var(--borda); }
+.linha.doc .ver-mini { min-height: 36px; padding: 4px 12px; }
 /* Cartilha de Bolso (0.8.0): lista de danos do elemento com o 📖 ao lado, critério embaixo de cada EC e página da
    Cartilha em tela cheia (tocar na imagem amplia) */
 .lista-linha { display: flex; gap: 6px; margin-bottom: 8px; }
@@ -175,6 +201,7 @@ details summary { cursor: pointer; color: var(--azul); font-weight: 600; margin:
   background: rgba(255,255,255,.16); color: #fff; font: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
 .cartilha-tela .barra button[disabled] { opacity: .3; cursor: default; }
 .cartilha-tela .pagina { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; }
+.cartilha-tela .pagina.foto { background: #1b1f24; }
 .cartilha-tela img { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; cursor: zoom-in; }
 .cartilha-tela.ampliada img { width: 220%; max-width: 1980px; cursor: zoom-out; }
 .cartilha-tela .falta { padding: 40px 16px; text-align: center; color: var(--suave); }
